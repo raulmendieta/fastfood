@@ -1,0 +1,47 @@
+---
+# server
+server:
+  port: 8091
+  error:
+    include-stacktrace: never
+
+#Sql server
+spring:
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=products;TrustServerCertificate=True
+    username: java
+    password: 123456
+    driverClassName: com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+  application:
+    name: fastfood
+  cloud:
+    discovery:
+      client:
+        service-url:
+          defaultZone: http://localhost:8091/eureka/  # URL del servidor Eureka
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+  instance:
+    hostname: localhost
+
+#Actuator
+  actuator:
+    endpoints:
+      web:
+        exposure:
+          include: health,info,env
+    health:
+      show-details: always
+
+
+#Jpa
+  jpa:
+    show-sql=true:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServer2012Dialect
+      ddl-auto: update
+
